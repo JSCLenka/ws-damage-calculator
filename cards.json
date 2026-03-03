@@ -1,0 +1,170 @@
+[
+  {
+    "name": "[Generic] 纯白板打手 (无效果)",
+    "level": 0,
+    "effects": []
+  },
+  {
+    "name": "[Ave Mujica] Masquerade ドロリス (传火)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnDamageCancel",
+        "action": "PassTheTorch"
+      }
+    ]
+  },
+  {
+    "name": "[Vocaloid] 初音未来 (武藏效果)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnDamageCancel",
+        "action": "Musashi"
+      }
+    ]
+  },
+  {
+    "name": "[Uma Musume] 爱丽速子 (CX发烧)",
+    "level": 2,
+    "effects": [
+      {
+        "trigger": "StartClimaxPhase",
+        "action": "Burn",
+        "args": {
+          "amount": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "[七大罪] 傲慢 艾斯卡诺 (伤害分割/加特林)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OverrideAttack",
+        "action": "SplitAttack"
+      }
+    ]
+  },
+  {
+    "name": "[路人女主] 惠 (烧3, 1级以上无视取消强制进血)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnAttack",
+        "action": "ForcedClockBurn",
+        "args": {
+          "amount": 3,
+          "force_level": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "[BanG Dream] 摩卡 (看顶2，洗CX回白板)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnAttack",
+        "action": "Moca",
+        "args": {
+          "amount": 2
+        }
+      }
+    ]
+  },
+  {
+    "name": "[打倒系] 战神 (打倒上顶 + 打倒烧1)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnAttackEnd",
+        "action": "ReverseTopDeck"
+      },
+      {
+        "trigger": "OnAttackEnd",
+        "action": "Burn",
+        "args": {
+          "amount": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "[再动系] 连击打手 (再打一次)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnAttackEnd",
+        "action": "Restand"
+      }
+    ]
+  },
+  {
+    "name": "[推对面顶] 逃课烧 (推2，CX数伤)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnAttack",
+        "action": "OppTopMillBurn",
+        "args": {
+          "amount": 2
+        }
+      }
+    ]
+  },
+  {
+    "name": "[亮自己顶] 魂标伤 (亮2洗回，魂标数次1伤)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnAttack",
+        "action": "PlayerTopCheckBurn",
+        "args": {
+          "amount": 2,
+          "is_reveal": true,
+          "check_type": "has_trigger",
+          "burn_base": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "[推底烧] 经典推4 (CX数量次1伤)",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnAttack",
+        "action": "BottomMillBurn",
+        "args": {
+          "loop_times": 1,
+          "mill_count": 4,
+          "check_type": "is_cx",
+          "burn_logic": "repeat_fixed",
+          "burn_amount": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "[取消套娃] 任意取消时，打2次1伤",
+    "level": 3,
+    "effects": [
+      {
+        "trigger": "OnDamageCancel",
+        "action": "Burn",
+        "args": {
+          "amount": 1
+        }
+      },
+      {
+        "trigger": "OnDamageCancel",
+        "action": "Burn",
+        "args": {
+          "amount": 1
+        }
+      }
+    ]
+  }
+]
